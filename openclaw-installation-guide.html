@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw インストールガイド</title>
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #c0392b;
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --text-color: #eaeaea;
+            --text-muted: #a0a0a0;
+            --border-color: #0f3460;
+            --code-bg: #0d1b2a;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--card-bg), var(--border-color));
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header h1::before {
+            content: "🦞 ";
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .github-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(231, 76, 60, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        h4 {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--border-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(15, 52, 96, 0.3);
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Monaco', monospace;
+            font-size: 0.9rem;
+            color: #a8e6cf;
+        }
+
+        .inline-code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .step {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .warning {
+            background: rgba(243, 156, 18, 0.15);
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-title {
+            font-weight: 600;
+            color: var(--warning-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 4px solid var(--info-color);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: var(--info-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .method-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .method-tab {
+            padding: 0.5rem 1rem;
+            background: var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: default;
+        }
+
+        .method-tab.recommended {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--border-color);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toc {
+            background: rgba(15, 52, 96, 0.5);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.25rem;
+        }
+
+        .toc a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            color: var(--primary-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-card {
+            background: rgba(15, 52, 96, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .use-case-section {
+            margin: 1.5rem 0;
+        }
+
+        .use-case-section h4 {
+            color: var(--info-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .use-case-section ul {
+            margin: 0.5rem 0;
+        }
+
+        .user-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .user-type {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid var(--info-color);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            section {
+                padding: 1rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>OpenClaw インストールガイド</h1>
+            <p>セルフホスト型パーソナルAIエージェント</p>
+            <div class="github-stars">
+                ⭐ GitHub 68,000+ Stars
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>OpenClawとは</h2>
+            <p>OpenClaw（旧称: MoltBot / ClawdBot）は、<strong>セルフホスト型のパーソナルAIエージェント</strong>です。GitHub上で68,000以上のスターを獲得し、2025年12月以降急速に普及している注目のオープンソースプロジェクトです。</p>
+            <p>従来のチャットボットとは異なり、OpenClawは<strong>常時稼働するデーモン</strong>として動作し、あなたのローカルシステムやメッセージングプラットフォームと連携して、自律的にタスクを実行します。</p>
+
+            <div class="toc">
+                <h3>目次</h3>
+                <ul>
+                    <li><a href="#features">主な特徴</a></li>
+                    <li><a href="#usecases">できること・活用例</a></li>
+                    <li><a href="#prerequisites">前提条件</a></li>
+                    <li><a href="#procedure">作業手順</a></li>
+                    <li><a href="#config">初期設定</a></li>
+                    <li><a href="#commands">基本コマンド</a></li>
+                    <li><a href="#troubleshooting">トラブルシューティング</a></li>
+                    <li><a href="#notes">利用上の注意点</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>主な特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📱 マルチチャネル対応</h4>
+                    <p>WhatsApp、Telegram、Discord、Slack、Signal、iMessage、Microsoft Teams、Google Chatなど、普段使っているアプリからAIに指示を出せる</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💻 システムアクセス</h4>
+                    <p>シェルコマンドの実行、ファイルの読み書き、ブラウザ自動操作、cronジョブのスケジューリングが可能</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🧠 永続メモリ</h4>
+                    <p>会話履歴や個人設定をローカルに保存し、長期的なコンテキストを維持。使い込むほど「あなた専用」のアシスタントに成長</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔧 自己拡張機能</h4>
+                    <p>必要に応じて新しいスキル（プラグイン）を自律的に作成・追加できる</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔒 プライバシー重視</h4>
+                    <p>すべてのデータはローカルに保存。クラウドモデル（Anthropic、OpenAI等）または完全ローカルモデル（Ollama）を選択可能</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎤 音声対応</h4>
+                    <p>Voice Wake機能により、macOS/iOS/Androidで音声による常時会話が可能（ElevenLabs連携）</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="usecases">
+            <h2>できること・活用例</h2>
+
+            <div class="use-case-section">
+                <h4>📧 個人の生産性向上</h4>
+                <ul>
+                    <li><strong>メール管理</strong>: 受信トレイの整理、返信の下書き作成、スレッドの要約、定型メールへの自動返信</li>
+                    <li><strong>スケジュール管理</strong>: 会議の予約、空き時間の確認、リマインダー設定、チャットからのカレンダー操作</li>
+                    <li><strong>デイリーブリーフィング</strong>: GmailとGoogleカレンダーを要約した朝のレポートを自動生成</li>
+                </ul>
+            </div>
+
+            <div class="use-case-section">
+                <h4>👨‍💻 開発者・技術者向け</h4>
+                <ul>
+                    <li><strong>自動デバッグ</strong>: ログ監視、エラー検出、よくあるバグの自動修正</li>
+                    <li><strong>DevOps自動化</strong>: コードのデプロイ、サーバー管理、CI/CDパイプラインの実行</li>
+                    <li><strong>GitHub連携</strong>: Issue管理、PR作成、コードレビューの補助</li>
+                </ul>
+            </div>
+
+            <div class="use-case-section">
+                <h4>🏠 スマートホーム・IoT</h4>
+                <ul>
+                    <li><strong>Raspberry Piでの運用</strong>: スマートホームのハブとして24時間稼働</li>
+                    <li><strong>デバイス自動検出</strong>: ネットワーク上のHomePodなどを発見し、制御スキルを自律的に構築</li>
+                    <li><strong>ヘルスデータ連携</strong>: WHOOP等のウェアラブルデバイスから日々のインサイトを取得</li>
+                </ul>
+            </div>
+
+            <div class="use-case-section">
+                <h4>✈️ 旅行・予約</h4>
+                <ul>
+                    <li><strong>フライト管理</strong>: 次のフライトを検索し、自動チェックイン、座席指定まで実行</li>
+                    <li><strong>レストラン予約</strong>: OpenTable、Resy、または電話でのAI予約</li>
+                </ul>
+            </div>
+
+            <div class="use-case-section">
+                <h4>🎬 コンテンツ制作</h4>
+                <ul>
+                    <li><strong>メディア制作</strong>: TTS、文字起こし、ブラウザ操作、SNS投稿を組み合わせたワークフロー</li>
+                    <li><strong>動画生成</strong>: Sora 2との連携によるUGCスタイルの動画自動生成</li>
+                </ul>
+            </div>
+
+            <h3>対象ユーザー</h3>
+            <div class="user-types">
+                <span class="user-type">👨‍💻 開発者</span>
+                <span class="user-type">🏢 起業家・個人事業主</span>
+                <span class="user-type">🎨 コンテンツクリエイター</span>
+                <span class="user-type">🔧 ホビイスト</span>
+            </div>
+        </section>
+
+        <section id="prerequisites">
+            <h2>前提条件</h2>
+
+            <h3>システム要件</h3>
+            <table>
+                <tr>
+                    <th>項目</th>
+                    <th>要件</th>
+                </tr>
+                <tr>
+                    <td><strong>Node.js</strong></td>
+                    <td>バージョン 22 以上</td>
+                </tr>
+                <tr>
+                    <td><strong>メモリ</strong></td>
+                    <td>最小 1GB RAM（推奨 4GB）</td>
+                </tr>
+                <tr>
+                    <td><strong>対応OS</strong></td>
+                    <td>macOS, Linux, Windows (WSL2経由)</td>
+                </tr>
+                <tr>
+                    <td><strong>ポート</strong></td>
+                    <td>18789（Control UI用）</td>
+                </tr>
+                <tr>
+                    <td><strong>スワップ</strong></td>
+                    <td>VPSで2GB RAM未満の場合は4GBスワップファイル推奨</td>
+                </tr>
+            </table>
+
+            <h3>事前確認</h3>
+            <pre><code># Node.jsバージョン確認
+node --version
+# v22.x.x 以上であることを確認</code></pre>
+            <p>Node.js 22未満の場合は、先にNode.jsをアップグレードしてください。</p>
+        </section>
+
+        <section id="procedure">
+            <h2>作業手順</h2>
+
+            <div class="method-tabs">
+                <span class="method-tab recommended">方法1: スクリプト（推奨）</span>
+                <span class="method-tab">方法2: NPM</span>
+                <span class="method-tab">方法3: Docker</span>
+                <span class="method-tab">方法4: ソース</span>
+            </div>
+
+            <h3>方法1: スクリプトインストーラー（推奨・最速）</h3>
+            <p>OSを自動検出し、Node.jsバージョンをチェックして、オンボーディングウィザードを起動します。</p>
+
+            <div class="step">
+                <div class="step-title">Step 1: インストールスクリプトの実行</div>
+                <p><strong>macOS / Linux:</strong></p>
+                <pre><code>curl -fsSL https://openclaw.ai/install.sh | bash</code></pre>
+                <p><strong>Windows (PowerShell):</strong></p>
+                <pre><code>iwr -useb https://openclaw.ai/install.ps1 | iex</code></pre>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 2: オンボーディングウィザードの実行</div>
+                <pre><code>openclaw onboard --install-daemon</code></pre>
+                <p><code class="inline-code">--install-daemon</code>フラグにより、バックグラウンドサービスとして登録されます（macOS: launchd、Linux: systemd）。</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 3: ゲートウェイ状態の確認</div>
+                <pre><code>openclaw gateway status</code></pre>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 4: コントロールUIの起動</div>
+                <pre><code>openclaw dashboard</code></pre>
+                <p>ブラウザで <code class="inline-code">http://127.0.0.1:18789/</code> にアクセスできます。</p>
+            </div>
+
+            <h3>方法2: NPMグローバルインストール</h3>
+            <p>複数のNodeアプリケーションを実行しているシステムに適しています。</p>
+            <pre><code># npmの場合
+npm install -g openclaw@latest
+
+# pnpmの場合
+pnpm add -g openclaw@latest
+
+# インストール後、オンボーディング実行
+openclaw onboard --install-daemon</code></pre>
+
+            <h3>方法3: Dockerデプロイ</h3>
+            <p>分離と再現性を重視する場合に最適です。</p>
+            <pre><code>git clone https://github.com/openclaw/openclaw
+cd openclaw
+./docker-setup.sh</code></pre>
+            <p>Dockerは2つのボリュームをマウントします:</p>
+            <ul>
+                <li><code class="inline-code">~/.openclaw</code>: 設定と認証情報</li>
+                <li><code class="inline-code">~/openclaw/workspace</code>: エージェントのサンドボックス</li>
+            </ul>
+
+            <h3>方法4: ソースからのビルド（開発者向け）</h3>
+            <p>最新機能を試したい開発者向けです。</p>
+            <pre><code>git clone https://github.com/openclaw/openclaw.git
+cd openclaw
+
+pnpm install
+pnpm ui:build
+pnpm build
+
+pnpm openclaw onboard --install-daemon
+pnpm gateway:watch  # TypeScript変更時に自動リロード</code></pre>
+        </section>
+
+        <section id="config">
+            <h2>初期設定</h2>
+
+            <h3>モデルプロバイダーの選択</h3>
+            <p>オンボーディングウィザードで以下から選択できます:</p>
+            <table>
+                <tr>
+                    <th>プロバイダー</th>
+                    <th>特徴</th>
+                </tr>
+                <tr>
+                    <td><strong>Anthropic Claude</strong></td>
+                    <td>複雑なエージェントタスクに推奨</td>
+                </tr>
+                <tr>
+                    <td><strong>OpenRouter</strong></td>
+                    <td>プロバイダー切り替えが容易</td>
+                </tr>
+                <tr>
+                    <td><strong>Google Gemini</strong></td>
+                    <td>大規模コンテキストウィンドウ</td>
+                </tr>
+                <tr>
+                    <td><strong>Ollama（ローカル）</strong></td>
+                    <td>プライバシー重視（48GB+ VRAM必要）</td>
+                </tr>
+            </table>
+
+            <h3>メッセージングプラットフォームの接続</h3>
+            <h4>Telegram</h4>
+            <ol>
+                <li>@BotFatherでボットを作成</li>
+                <li>トークンを貼り付け</li>
+                <li>ペアリングコードを承認</li>
+            </ol>
+
+            <h4>Discord</h4>
+            <ol>
+                <li>Developer PortalでMessage Content intentを有効化</li>
+                <li>ユーザーIDを許可リストに追加</li>
+            </ol>
+
+            <h3>環境変数（オプション）</h3>
+            <p>カスタムインストール場所を指定する場合:</p>
+            <pre><code>export OPENCLAW_HOME=/path/to/home           # ホームディレクトリ
+export OPENCLAW_STATE_DIR=/path/to/state     # 状態ディレクトリ
+export OPENCLAW_CONFIG_PATH=/path/to/config  # 設定ファイル</code></pre>
+        </section>
+
+        <section id="commands">
+            <h2>基本コマンド</h2>
+            <pre><code># ゲートウェイ起動（詳細ログ付き）
+openclaw gateway --port 18789 --verbose
+
+# メッセージ送信
+openclaw message send --to +1234567890 --message "Hello from OpenClaw"
+
+# エージェントとチャット（拡張推論モード）
+openclaw agent --message "Ship checklist" --thinking high
+
+# ヘルスチェック
+openclaw doctor
+
+# リアルタイムログ確認
+openclaw logs --follow</code></pre>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>トラブルシューティング</h2>
+            <table>
+                <tr>
+                    <th>問題</th>
+                    <th>解決策</th>
+                </tr>
+                <tr>
+                    <td>ゲートウェイが応答しない / "0 tokens used"</td>
+                    <td><code class="inline-code">openclaw gateway restart</code>を実行し、APIキーを確認</td>
+                </tr>
+                <tr>
+                    <td>"RPC probe: failed"</td>
+                    <td>ポート18789がブロックされている。<code class="inline-code">sudo lsof -i :18789</code>で競合を確認</td>
+                </tr>
+                <tr>
+                    <td>"Access not configured"</td>
+                    <td>ユーザーIDが許可リストにない。ペアリング承認コマンドを実行</td>
+                </tr>
+                <tr>
+                    <td>Docker EACCES エラー</td>
+                    <td><code class="inline-code">sudo chown -R 1000:1000 ~/.openclaw</code>でパーミッション修正</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="notes">
+            <h2>利用上の注意点</h2>
+
+            <div class="info-box">
+                <div class="info-title">オープンソースとして確立</div>
+                <p>OpenClawはGitHub上で68,000以上のスターを獲得し、活発にメンテナンスされているオープンソースプロジェクトです。多くのユーザーが日常的に利用しており、一般利用可能なツールとして確立されています。</p>
+            </div>
+
+            <p>ただし、<strong>強力なシステムアクセス権限を持つAIエージェント</strong>であるため、以下の点に注意して利用することを推奨します。</p>
+
+            <h3>セキュリティのベストプラクティス</h3>
+            <table>
+                <tr>
+                    <th>推奨事項</th>
+                    <th>理由</th>
+                </tr>
+                <tr>
+                    <td><strong>分離環境での運用を検討</strong></td>
+                    <td>VPS、VM、専用マシンでの運用により、万が一の際の影響範囲を限定できる</td>
+                </tr>
+                <tr>
+                    <td><strong>rootユーザーでの実行を避ける</strong></td>
+                    <td>権限昇格のリスクを軽減</td>
+                </tr>
+                <tr>
+                    <td><strong>同意モードの活用</strong></td>
+                    <td><code class="inline-code">exec.ask: "on"</code> を設定し、ファイル書き込みやコマンド実行前に確認を要求</td>
+                </tr>
+                <tr>
+                    <td><strong>コミュニティプラグインの検証</strong></td>
+                    <td>サードパーティ製スキルは信頼性を確認してから導入（Cisco Skill Scanner等を活用）</td>
+                </tr>
+                <tr>
+                    <td><strong>Control UIの公開制限</strong></td>
+                    <td>認証なしでインターネットに公開しない。Tailscale等のVPNを活用</td>
+                </tr>
+                <tr>
+                    <td><strong>機密データへのアクセス制御</strong></td>
+                    <td>初期設定では機密ディレクトリへの読み取り専用アクセスに制限</td>
+                </tr>
+            </table>
+
+            <h3>なぜこれらの注意が必要か</h3>
+            <p>OpenClawは以下の強力な機能を持つため、適切な設定が重要です：</p>
+            <ol>
+                <li><strong>シェルコマンドの実行</strong>: システム上で任意のコマンドを実行可能</li>
+                <li><strong>ファイルシステムへのアクセス</strong>: ファイルの読み書き、削除が可能</li>
+                <li><strong>ブラウザ自動操作</strong>: Webサイトへのログインや操作を自動化可能</li>
+                <li><strong>自己拡張</strong>: 新しいスキルを自律的に作成可能</li>
+            </ol>
+            <p>これらは正しく使えば非常に強力な生産性向上ツールですが、設定ミスや悪意あるプラグインにより意図しない動作をする可能性もあります。上記のベストプラクティスに従うことで、安全に利用できます。</p>
+
+            <h3>Dockerサンドボックス</h3>
+            <p>グループチャットやチャンネルからのメッセージなど、信頼性の低い入力に対しては、Dockerサンドボックス機能を有効にすることで、メインセッションから分離した環境で実行できます。</p>
+        </section>
+
+        <section>
+            <h2>参考リンク</h2>
+            <div class="links">
+                <a href="https://openclaw.ai/" target="_blank">
+                    🦞 公式サイト
+                </a>
+                <a href="https://docs.openclaw.ai/start/getting-started" target="_blank">
+                    📚 公式ドキュメント
+                </a>
+                <a href="https://github.com/openclaw/openclaw" target="_blank">
+                    💻 GitHub リポジトリ
+                </a>
+                <a href="https://github.com/openclaw/openclaw/releases" target="_blank">
+                    📦 リリースノート
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>このガイドは2025年2月時点の情報に基づいています。最新情報は公式ドキュメントを参照してください。</p>
+        </footer>
+    </div>
+</body>
+</html>
